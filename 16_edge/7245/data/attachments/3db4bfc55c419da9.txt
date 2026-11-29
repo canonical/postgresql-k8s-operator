@@ -1,0 +1,18 @@
+[32mINFO    [0m root:test_username_prefix.py:70 Setting short prefix
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju config --model testing di3 'database-name=po*'
+[32mINFO    [0m root:test_username_prefix.py:73 Integrating with database
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju integrate --model testing postgresql-k8s:database di3
+[32mINFO    [0m root:test_username_prefix.py:76 Waiting for the applications to settle
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model testing --format json
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [di1] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [di1/0] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [di2] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [di2/0] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [di3] status: maintenance (installing charm software)
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [di3/0] status: maintenance (installing charm software)
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [postgresql-k8s] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [postgresql-k8s/0] status: active (Primary)
+[31m[1mERROR   [0m jubilant.wait:_juju.py:1880 [di3] status changed: maintenance (installing charm software) -> error (crash loop backoff: back-off 40s restarting failed container=charm pod=di3-0_testing(938aa539-9995-43c6-8f63-b5a1247682c0))
+[31m[1mERROR   [0m jubilant.wait:_juju.py:1880 [di3/0] status changed: maintenance (installing charm software) -> error (crash loop backoff: back-off 40s restarting failed container=charm pod=di3-0_testing(938aa539-9995-43c6-8f63-b5a1247682c0))
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [di3] status changed: error (crash loop backoff: back-off 40s restarting failed container=charm pod=di3-0_testing(938aa539-9995-43c6-8f63-b5a1247682c0)) -> maintenance (installing charm software)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [di3/0] status changed: error (crash loop backoff: back-off 40s restarting failed container=charm pod=di3-0_testing(938aa539-9995-43c6-8f63-b5a1247682c0)) -> maintenance (installing charm software)
