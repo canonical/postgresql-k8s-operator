@@ -91,6 +91,9 @@ def _build_consumer_root(root: Path, module: Path, constraint: str) -> None:
         'output "application_name" {\n'
         "  value = module.postgres.application_name\n"
         "}\n"
+        'output "offers" {\n'
+        "  value = module.postgres.offers\n"
+        "}\n"
     )
 
 
@@ -148,6 +151,16 @@ def test_terraform_apply_deploys_postgresql(juju: jubilant.Juju, tmp_path: Path)
         deploy_dir, TF_TIMEOUT, "output", "-raw", "application_name", capture=True
     )
     assert output.stdout.strip() == APP, f"application_name output: {output.stdout!r}"
+
+    # Verify the live offer and compare its URL with the module output, including when
+    # deployed through a consumer root pinning an older provider.
+    offers = json.loads(juju.cli("list-offers", "--format=json"))
+    offer = offers["postgresql-database-offer"]
+    assert offer["application"] == APP
+    assert "database" in offer["endpoints"]
+
+    output = _run_terraform(deploy_dir, TF_TIMEOUT, "output", "-json", "offers", capture=True)
+    assert json.loads(output.stdout)["database"] == offer["offer-url"]
 
 
 @pytest.mark.skipif(CHARM_SOURCE != "local", reason="TERRAFORM_CHARM_SOURCE != local")

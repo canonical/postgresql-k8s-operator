@@ -3,6 +3,13 @@ output "application_name" {
 }
 
 
+output "offers" {
+  description = "URLs of the Juju offers for cross-model integrations."
+  value = {
+    database = juju_offer.postgresql_database_offer.url
+  }
+}
+
 output "provides" {
   value = {
     database                  = "database"
