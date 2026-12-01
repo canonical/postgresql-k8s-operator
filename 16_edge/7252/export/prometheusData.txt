@@ -1,0 +1,15 @@
+launch_status_failed 1
+launch_status_broken 2
+launch_status_passed 174
+launch_status_skipped 4
+launch_status_unknown 12
+launch_time_duration 4213111
+launch_time_min_duration 0
+launch_time_max_duration 1803355
+launch_time_sum_duration 32687951
+launch_time_start 1796089140914
+launch_time_stop 1796093354025
+launch_problems_product_defects 1
+launch_problems_test_defects 2
+launch_retries_retries 181
+launch_retries_run 193
