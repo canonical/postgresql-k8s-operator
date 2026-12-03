@@ -1,6 +1,13 @@
-variable "juju_model" {
-  description = "Juju model uuid"
+variable "model_uuid" {
+  description = "UUID of the Juju model to deploy into."
   type        = string
+  default     = null
+}
+
+variable "juju_model" {
+  description = "Deprecated alias for model_uuid."
+  type        = string
+  default     = null
 }
 
 variable "app_name" {
