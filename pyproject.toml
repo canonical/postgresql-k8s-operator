@@ -34,7 +34,7 @@ optional = true
 
 [tool.poetry.group.lint.dependencies]
 codespell = "^2.4.3"
-ty = "^0.0.89"
+ty = "^1.2.0"
 
 [tool.poetry.group.unit]
 optional = true
@@ -48,7 +48,7 @@ pytest-asyncio = "*"
 optional = true
 
 [tool.poetry.group.integration.dependencies]
-lightkube = "^0.22.0"
+lightkube = "^1.0.2"
 pytest = "^9.1.1"
 pytest-operator = "^0.43.2"
 allure-pytest-default-results = "^0.1.4"
