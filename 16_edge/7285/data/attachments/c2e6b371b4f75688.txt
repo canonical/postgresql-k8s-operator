@@ -1,0 +1,36 @@
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  database (waiting for exactly 3 units, current : 1)
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  database/0 [idle] active: Primary (degraded)
+  database/1 [idle] active: 
+  database/2 [idle] active:
+[32mINFO    [0m pytest_operator.plugin:plugin.py:951 Model status:
+
+Model    Controller     Cloud/Region  Version  SLA          Timestamp
+testing  concierge-k8s  k8s           3.6.30   unsupported  01:45:41Z
+
+App                  Version  Status  Scale  Charm                Channel      Rev  Address         Exposed  Message
+another-application           active      1  postgresql-test-app  latest/edge  646  10.152.183.113  no       received database credentials of the first database
+another-database     16.15    active      3  postgresql-k8s                      0  10.152.183.234  no       
+database             16.15    active      3  postgresql-k8s                      1  10.152.183.74   no       
+postgresql-test-app           active      2  postgresql-test-app  latest/edge  646  10.152.183.78   no       received database credentials of the second database
+
+Unit                    Workload  Agent      Address     Ports  Message
+another-application/0*  active    idle       10.1.0.73          received database credentials of the first database
+another-database/0*     active    idle       10.1.0.160         Primary
+another-database/1      active    idle       10.1.0.63          
+another-database/2      active    idle       10.1.0.39          
+database/0*             active    executing  10.1.0.103         Primary (degraded)
+database/1              active    executing  10.1.0.194         
+database/2              active    idle       10.1.0.86          
+postgresql-test-app/0*  active    executing  10.1.0.41          received database credentials of the second database
+postgresql-test-app/1   active    executing  10.1.0.19          received database credentials of the second database
+
+[32mINFO    [0m pytest_operator.plugin:plugin.py:957 Juju error logs:
+
+unit-postgresql-test-app-0: 01:29:11 ERROR juju.worker.proxyupdater error writing apt proxy config file: open /etc/apt/apt.conf.d/95-juju-proxy-settings: permission denied
+unit-postgresql-test-app-1: 01:29:11 ERROR juju.worker.proxyupdater error writing apt proxy config file: open /etc/apt/apt.conf.d/95-juju-proxy-settings: permission denied
+unit-another-application-0: 01:37:22 ERROR juju.worker.proxyupdater error writing apt proxy config file: open /etc/apt/apt.conf.d/95-juju-proxy-settings: permission denied
+controller-0: 01:43:08 ERROR juju.worker.caasapplicationprovisioner.runner exited "database": updating filesystem information for database: cannot set info for filesystem attachment 16:database/1: state changing too quickly; try again soon
+
+[32mINFO    [0m pytest_operator.plugin:plugin.py:1039 Forgetting model main...
