@@ -1,0 +1,143 @@
+[32mINFO    [0m integration.conftest:conftest.py:116 Setting up TLS certificates
+[32mINFO    [0m integration.conftest:conftest.py:181 Setting up microceph
+[32mINFO    [0m integration.conftest:conftest.py:210 Set up microceph
+[32mINFO    [0m pytest_operator.plugin:plugin.py:806 Connecting to existing model concierge-k8s:testing on unspecified cloud
+[33mWARNING [0m juju.client.connection:connection.py:858 unexpected facade SecretsRevoker received from the controller
+[32mINFO    [0m juju.model:__init__.py:2301 Deploying ch:amd64/jammy/s3-integrator-145
+[32mINFO    [0m juju.model:__init__.py:2301 Deploying ch:amd64/noble/self-signed-certificates-727
+[32mINFO    [0m juju.model:__init__.py:2301 Deploying local:postgresql-k8s-0
+[33mWARNING [0m juju.model:__init__.py:1683 relate is deprecated and will be removed. Use integrate instead.
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s-ceph/0 [allocating] waiting: installing agent
+  postgresql-k8s-ceph/1 [allocating] waiting: installing agent
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s-ceph/0 [executing] maintenance: installing charm software
+  postgresql-k8s-ceph/1 [executing] maintenance: installing charm software
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s-ceph/0 [executing] unknown: 
+  postgresql-k8s-ceph/1 [idle] active: 
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s-ceph/0 [executing] unknown: 
+  postgresql-k8s-ceph/1 [executing] waiting: awaiting for primary endpoint to be ready
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s-ceph/0 [idle] waiting: awaiting for cluster to start
+  postgresql-k8s-ceph/1 [idle] active: Primary (degraded)
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s-ceph/0 [idle] active: 
+  postgresql-k8s-ceph/1 [idle] active: Primary
+[33mWARNING [0m juju.model:__init__.py:1683 relate is deprecated and will be removed. Use integrate instead.
+[32mINFO    [0m integration.backup_helpers:backup_helpers.py:56 configuring S3 integrator for ceph
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s-ceph/0 [executing] active: 
+  postgresql-k8s-ceph/1 [executing] active: Primary
+  s3-integrator/0 [executing] blocked: Missing parameters: ['access-key', 'secret-key']
+[32mINFO    [0m pytest_operator.plugin:plugin.py:951 Model status:
+
+Model    Controller     Cloud/Region  Version  SLA          Timestamp
+testing  concierge-k8s  k8s           3.6.31   unsupported  00:10:52Z
+
+App                       Version  Status  Scale  Charm                     Channel        Rev  Address         Exposed  Message
+postgresql-k8s-ceph       14.24    active      2  postgresql-k8s                             0  10.152.183.67   no       
+s3-integrator                      active      1  s3-integrator             latest/stable  145  10.152.183.228  no       
+self-signed-certificates           active      1  self-signed-certificates  1/stable       727  10.152.183.107  no       
+
+Unit                         Workload  Agent      Address     Ports  Message
+postgresql-k8s-ceph/0        active    executing  10.1.0.27          
+postgresql-k8s-ceph/1*       error     idle       10.1.0.99          hook failed: "s3-parameters-relation-changed"
+s3-integrator/0*             active    idle       10.1.0.75          
+self-signed-certificates/0*  active    idle       10.1.0.210         
+
+[32mINFO    [0m pytest_operator.plugin:plugin.py:957 Juju error logs:
+
+unit-postgresql-k8s-ceph-1: 00:10:51 ERROR unit.postgresql-k8s-ceph/1.juju-log s3-parameters:5: Uncaught exception while in charm code:
+Traceback (most recent call last):
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/urllib3/util/connection.py", line 85, in create_connection
+    raise err
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/urllib3/util/connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/botocore/httpsession.py", line 509, in send
+    urllib_response = conn.urlopen(
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/urllib3/util/retry.py", line 485, in increment
+    raise reraise(type(error), error, _stacktrace)
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/urllib3/connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/urllib3/connection.py", line 254, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: AWSHTTPSConnection(host='10.1.0.18', port=443): Failed to establish a new connection: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/src/charm.py", line 2871, in <module>
+    main(PostgresqlOperatorCharm, use_juju_for_storage=True)
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/ops/__init__.py", line 360, in __call__
+    return _main.main(charm_class=charm_class, use_juju_for_storage=use_juju_for_storage)
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/ops/_main.py", line 527, in main
+    manager.run()
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/ops/_main.py", line 511, in run
+    self._emit()
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/ops/_main.py", line 444, in _emit
+    self._emit_charm_event(self.dispatcher.event_name)
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/ops/_main.py", line 488, in _emit_charm_event
+    event_to_emit.emit(*args, **kwargs)
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/ops/framework.py", line 338, in emit
+    framework._emit(event)
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/ops/framework.py", line 904, in _emit
+    self._reemit(event_path)
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/ops/framework.py", line 1032, in _reemit
+    custom_handler(event)
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/lib/charms/data_platform_libs/v0/s3.py", line 769, in _on_relation_changed
+    getattr(self.on, "credentials_changed").emit(
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/ops/framework.py", line 338, in emit
+    framework._emit(event)
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/ops/framework.py", line 904, in _emit
+    self._reemit(event_path)
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/ops/framework.py", line 1032, in _reemit
+    custom_handler(event)
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/src/backups.py", line 807, in _on_s3_credential_changed
+    self._on_s3_credential_changed_primary(event)
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/src/backups.py", line 818, in _on_s3_credential_changed_primary
+    self._create_bucket_if_not_exists()
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/src/backups.py", line 282, in _create_bucket_if_not_exists
+    bucket.meta.client.head_bucket(Bucket=bucket_name)
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/botocore/client.py", line 1076, in _make_api_call
+    http, parsed_response = self._make_request(
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/botocore/client.py", line 1100, in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/botocore/endpoint.py", line 119, in make_request
+    return self._send_request(request_dict, operation_model)
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/botocore/endpoint.py", line 231, in _send_request
+    raise exception
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/botocore/endpoint.py", line 281, in _do_get_response
+    http_response = self._send(request)
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/botocore/endpoint.py", line 385, in _send
+    return self.http_session.send(request)
+  File "/var/lib/juju/agents/unit-postgresql-k8s-ceph-1/charm/venv/lib/python3.10/site-packages/botocore/httpsession.py", line 540, in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "https://10.1.0.18/testbucket"
+unit-postgresql-k8s-ceph-1: 00:10:51 ERROR juju.worker.uniter.operation hook "s3-parameters-relation-changed" (via hook dispatching script: dispatch) failed: exit status 1
+
+[32mINFO    [0m pytest_operator.plugin:plugin.py:1039 Forgetting model main...
