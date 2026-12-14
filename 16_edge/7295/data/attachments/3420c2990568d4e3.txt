@@ -1,0 +1,114 @@
+[32mINFO    [0m pytest_operator.plugin:plugin.py:806 Connecting to existing model concierge-k8s:testing on unspecified cloud
+[33mWARNING [0m juju.client.connection:connection.py:858 unexpected facade SecretsRevoker received from the controller
+[32mINFO    [0m juju.model:__init__.py:2301 Deploying local:postgresql-k8s-0
+[32mINFO    [0m juju.model:__init__.py:2301 Deploying ch:amd64/noble/postgresql-test-app-646
+[33mWARNING [0m juju.model:__init__.py:1683 relate is deprecated and will be removed. Use integrate instead.
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/0 [allocating] waiting: installing agent
+  postgresql-k8s/1 [allocating] waiting: installing agent
+  postgresql-k8s/2 [allocating] waiting: installing agent
+  postgresql-test-app/0 [allocating] waiting: installing agent
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/0 [allocating] waiting: agent initialising
+  postgresql-k8s/1 [allocating] waiting: agent initialising
+  postgresql-k8s/2 [allocating] waiting: agent initialising
+  postgresql-test-app/0 [executing] maintenance: installing charm software
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/0 [idle] active: 
+  postgresql-k8s/1 [executing] maintenance: installing charm software
+  postgresql-k8s/2 [idle] active: 
+  postgresql-test-app/0 [idle] blocked: No database integration available
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/0 [executing] active: 
+  postgresql-k8s/1 [executing] maintenance: installing charm software
+  postgresql-k8s/2 [executing] waiting: awaiting for primary endpoint to be ready
+  postgresql-test-app/0 [idle] blocked: No database integration available
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/0 [executing] active: 
+  postgresql-k8s/1 [executing] maintenance: installing charm software
+  postgresql-k8s/2 [executing] active: Primary (degraded)
+  postgresql-test-app/0 [idle] active: received database credentials of the first database
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/0 [idle] waiting: awaiting for member to start
+  postgresql-k8s/1 [executing] maintenance: installing charm software
+  postgresql-k8s/2 [idle] active: Primary (degraded)
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/0 [idle] waiting: awaiting for member to start
+  postgresql-k8s/1 [executing] maintenance: installing charm software
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/0 [idle] waiting: awaiting for member to start
+  postgresql-k8s/1 [idle] error: crash loop backoff: back-off 40s restarting failed container=charm pod=postgresql-k8s-1_testing(7c779500-3781-4795-bce4-e203073daf21)
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/0 [idle] waiting: awaiting for member to start
+  postgresql-k8s/1 [executing] maintenance: installing charm software
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/0 [idle] active: 
+  postgresql-k8s/1 [executing] maintenance: installing charm software
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/1 [idle] error: crash loop backoff: back-off 1m20s restarting failed container=charm pod=postgresql-k8s-1_testing(7c779500-3781-4795-bce4-e203073daf21)
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/1 [idle] error: crash loop backoff: back-off 1m20s restarting failed container=charm pod=postgresql-k8s-1_testing(7c779500-3781-4795-bce4-e203073daf21)
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/1 [executing] maintenance: installing charm software
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/1 [idle] error: crash loop backoff: back-off 2m40s restarting failed container=charm pod=postgresql-k8s-1_testing(7c779500-3781-4795-bce4-e203073daf21)
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/1 [idle] error: crash loop backoff: back-off 2m40s restarting failed container=charm pod=postgresql-k8s-1_testing(7c779500-3781-4795-bce4-e203073daf21)
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/1 [idle] error: crash loop backoff: back-off 2m40s restarting failed container=charm pod=postgresql-k8s-1_testing(7c779500-3781-4795-bce4-e203073daf21)
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/1 [idle] error: crash loop backoff: back-off 2m40s restarting failed container=charm pod=postgresql-k8s-1_testing(7c779500-3781-4795-bce4-e203073daf21)
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/1 [idle] error: crash loop backoff: back-off 2m40s restarting failed container=charm pod=postgresql-k8s-1_testing(7c779500-3781-4795-bce4-e203073daf21)
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/1 [idle] error: crash loop backoff: back-off 2m40s restarting failed container=charm pod=postgresql-k8s-1_testing(7c779500-3781-4795-bce4-e203073daf21)
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/1 [executing] maintenance: installing charm software
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/1 [idle] error: crash loop backoff: back-off 5m0s restarting failed container=charm pod=postgresql-k8s-1_testing(7c779500-3781-4795-bce4-e203073daf21)
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/1 [idle] error: crash loop backoff: back-off 5m0s restarting failed container=charm pod=postgresql-k8s-1_testing(7c779500-3781-4795-bce4-e203073daf21)
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/1 [idle] error: crash loop backoff: back-off 5m0s restarting failed container=charm pod=postgresql-k8s-1_testing(7c779500-3781-4795-bce4-e203073daf21)
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/1 [idle] error: crash loop backoff: back-off 5m0s restarting failed container=charm pod=postgresql-k8s-1_testing(7c779500-3781-4795-bce4-e203073daf21)
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/1 [idle] error: crash loop backoff: back-off 5m0s restarting failed container=charm pod=postgresql-k8s-1_testing(7c779500-3781-4795-bce4-e203073daf21)
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/1 [idle] error: crash loop backoff: back-off 5m0s restarting failed container=charm pod=postgresql-k8s-1_testing(7c779500-3781-4795-bce4-e203073daf21)
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/1 [idle] error: crash loop backoff: back-off 5m0s restarting failed container=charm pod=postgresql-k8s-1_testing(7c779500-3781-4795-bce4-e203073daf21)
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/1 [idle] error: crash loop backoff: back-off 5m0s restarting failed container=charm pod=postgresql-k8s-1_testing(7c779500-3781-4795-bce4-e203073daf21)
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/1 [idle] error: crash loop backoff: back-off 5m0s restarting failed container=charm pod=postgresql-k8s-1_testing(7c779500-3781-4795-bce4-e203073daf21)
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/1 [idle] error: crash loop backoff: back-off 5m0s restarting failed container=charm pod=postgresql-k8s-1_testing(7c779500-3781-4795-bce4-e203073daf21)
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/1 [executing] maintenance: installing charm software
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/1 [executing] maintenance: installing charm software
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/1 [idle] error: crash loop backoff: back-off 5m0s restarting failed container=charm pod=postgresql-k8s-1_testing(7c779500-3781-4795-bce4-e203073daf21)
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-k8s/1 [idle] error: crash loop backoff: back-off 5m0s restarting failed container=charm pod=postgresql-k8s-1_testing(7c779500-3781-4795-bce4-e203073daf21)
+[32mINFO    [0m pytest_operator.plugin:plugin.py:951 Model status:
+
+Model    Controller     Cloud/Region  Version  SLA          Timestamp
+testing  concierge-k8s  k8s           3.6.31   unsupported  02:03:23Z
+
+App                  Version  Status  Scale  Charm                Channel      Rev  Address         Exposed  Message
+postgresql-k8s       16.15    active    2/3  postgresql-k8s                      0  10.152.183.101  no       
+postgresql-test-app           active      1  postgresql-test-app  latest/edge  646  10.152.183.235  no       received database credentials of the first database
+
+Unit                    Workload  Agent  Address     Ports  Message
+postgresql-k8s/0        active    idle   10.1.0.230         
+postgresql-k8s/1        error     lost   10.1.0.1           crash loop backoff: back-off 5m0s restarting failed container=charm pod=postgresql-k8s-1_testing(7c779500-3781-4795-b...
+postgresql-k8s/2*       active    idle   10.1.0.74          Primary (degraded)
+postgresql-test-app/0*  active    idle   10.1.0.80          received database credentials of the first database
+
+[32mINFO    [0m pytest_operator.plugin:plugin.py:957 Juju error logs:
+
+unit-postgresql-test-app-0: 01:47:07 ERROR juju.worker.proxyupdater error writing apt proxy config file: open /etc/apt/apt.conf.d/95-juju-proxy-settings: permission denied
+
+[32mINFO    [0m pytest_operator.plugin:plugin.py:1039 Forgetting model main...
